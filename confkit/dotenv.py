@@ -24,3 +24,13 @@ def parse_env(text: str) -> Dict[str, str]:
 def load_env(path: str) -> Dict[str, str]:
     with open(path, encoding="utf-8") as f:
         return parse_env(f.read())
+
+
+def dump_env(mapping: Dict[str, str]) -> str:
+    lines = []
+    for key, value in mapping.items():
+        value = str(value)
+        if " " in value or "=" in value:
+            value = '"' + value + '"'
+        lines.append("%s=%s" % (key, value))
+    return "\n".join(lines) + "\n"
