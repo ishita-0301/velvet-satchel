@@ -30,3 +30,13 @@ def autocast(value: str) -> Any:
         except (ValueError, TypeError):
             continue
     return value
+
+
+def to_list(value: str, sep: str = ",") -> list:
+    return [item.strip() for item in str(value).split(sep) if item.strip()]
+
+
+def coerce_mapping(mapping: dict) -> dict:
+    """Apply autocast to every string value in a flat mapping."""
+    return {k: autocast(v) if isinstance(v, str) else v
+            for k, v in mapping.items()}
