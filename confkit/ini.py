@@ -16,3 +16,16 @@ def parse_ini(text: str) -> Dict[str, Dict[str, str]]:
             key, _, value = line.partition("=")
             sections[current][key.strip()] = value.strip()
     return sections
+
+
+def flatten(sections: Dict[str, Dict[str, str]], sep: str = ".") -> Dict[str, str]:
+    flat: Dict[str, str] = {}
+    for section, items in sections.items():
+        for key, value in items.items():
+            prefix = "" if section == "DEFAULT" else section + sep
+            flat[prefix + key] = value
+    return flat
+
+
+def get(sections, section: str, key: str, default=None):
+    return sections.get(section, {}).get(key, default)
