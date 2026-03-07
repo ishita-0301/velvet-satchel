@@ -14,3 +14,17 @@ def parse_csv(text: str, infer: bool = False) -> List[Dict[str, object]]:
             row = {k: autocast(v) for k, v in row.items()}
         rows.append(dict(row))
     return rows
+
+
+def to_csv(rows: List[Dict[str, object]]) -> str:
+    if not rows:
+        return ""
+    out = io.StringIO()
+    writer = csv.DictWriter(out, fieldnames=list(rows[0].keys()))
+    writer.writeheader()
+    writer.writerows(rows)
+    return out.getvalue()
+
+
+def select_columns(rows, columns: List[str]):
+    return [{c: row.get(c) for c in columns} for row in rows]
