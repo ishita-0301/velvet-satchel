@@ -17,3 +17,13 @@ standard library.
 ```bash
 pip install -e .
 ```
+
+## Usage
+
+```python
+from confkit.config import Config
+
+cfg = Config.from_env("PORT=8080\nDEBUG=true\n")
+print(cfg.get("PORT"))     # 8080 (int)
+print(cfg.get("DEBUG"))    # True (bool)
+```
