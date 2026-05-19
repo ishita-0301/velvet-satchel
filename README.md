@@ -27,3 +27,11 @@ cfg = Config.from_env("PORT=8080\nDEBUG=true\n")
 print(cfg.get("PORT"))     # 8080 (int)
 print(cfg.get("DEBUG"))    # True (bool)
 ```
+
+## Supported formats
+
+| Format | Reader              | Notes                          |
+|--------|---------------------|--------------------------------|
+| `.env` | `dotenv.parse_env`  | quotes, comments, `export`     |
+| INI    | `ini.parse_ini`     | sections, inline comments      |
+| CSV    | `csvkit.parse_csv`  | optional type inference        |
