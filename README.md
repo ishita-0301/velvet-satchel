@@ -1,4 +1,4 @@
-# velvet-satchel
+# Data Parsing Toolkit
 
 A small configuration and data parsing toolkit: `.env`, INI, and CSV parsing,
 type coercion, deep-merging, and schema validation — all on the Python
